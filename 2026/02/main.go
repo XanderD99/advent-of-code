@@ -12,6 +12,7 @@ import (
 
 var (
 	roygbv = []byte("roygbv")
+	ln     = len(roygbv)
 
 	s = flag.Bool("sort", false, "sort to get longest possible distance.")
 )
@@ -48,30 +49,21 @@ func main() {
 	data := read()
 
 	if *s {
-		sorted(data)
+		sort.Slice(data, func(i, j int) bool { return distTo(roygbv[0], data[i]) >= distTo(roygbv[0], data[j]) })
 	}
 
 	print("traveled: ", solve(data))
-}
-
-func sorted(data []byte) {
-	from := roygbv[0]
-	sort.Slice(data, func(i, j int) bool {
-		a, b := distTo(from, data[i]), distTo(from, data[j])
-
-		return a >= b
-	})
 }
 
 func distTo(from, to byte) int {
 	idxFrom, idxTo := indexOf(from), indexOf(to)
 	switch {
 	case idxFrom > idxTo: // (eg. from: 4, to: 2 => dist: 3) 5, 4 => 5
-		return (len(roygbv) - idxFrom) + idxTo
+		return (ln - idxFrom) + idxTo
 	case idxFrom < idxTo: // (eg. from: 0, to: 4 => dist: 4)
 		return idxTo - idxFrom
 	default:
-		return len(roygbv)
+		return ln
 	}
 }
 
