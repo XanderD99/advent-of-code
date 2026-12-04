@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# usage: ./new [year] [day]   (defaults to today)
+set -euo pipefail
+
+day=${2:-$(date +%-d)}
+year=${1:-$(date +%Y)}
+dir="$(dirname "$0")/$year/$(printf %02d "$day")"
+session=$(cat ~/.config/aoc/session)
+
+mkdir -p "$dir"
+
+[[ -e $dir/input ]] || curl -sSf -b "session=$session" -o "$dir/input" "https://adventofcode.com/$year/day/$day/input"
+
+[[ -e $dir/main.go ]] || sed "s/{{YEAR}}/$year/; s/{{DAY}}/$(printf %02d "$day")/" "$(dirname "$0")/main.go.tmpl" >"$dir/main.go"
+
+echo "$dir"

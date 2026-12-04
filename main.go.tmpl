@@ -1,0 +1,40 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"os"
+
+	_ "embed"
+)
+
+func fatal(err error) {
+	fmt.Fprintf(os.Stderr, "fatal: %v\n", err)
+	os.Exit(1)
+}
+
+func print(format string, a ...any) {
+	fmt.Fprintf(os.Stdout, format, a...)
+	fmt.Fprintln(os.Stdout)
+}
+
+const (
+	year = "{{YEAR}}"
+	day  = "{{DAY}}"
+)
+
+var (
+	//go:embed input
+	input []byte
+
+	p2 = flag.Bool("p2", false, "part 2")
+)
+
+func solve(input []byte) any {
+	return 0
+}
+
+func main() {
+	flag.Parse()
+	print("%s - %s: %v", year, day, solve(input))
+}
