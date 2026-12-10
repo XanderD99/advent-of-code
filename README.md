@@ -13,7 +13,7 @@ This creates `YYYY/DD/` with the input and a `main.go` copied from `main.go.tmpl
 
 ## Session cookie
 
-`./new` reads your AoC session cookie from `~/.config/aoc/session`. The cookie expires after about a month, so you'll probably have to do this every December.
+`./new` reads your AoC session cookie from `~/.config/aoc/session`.
 
 1. Log in at <https://adventofcode.com>.
 2. Open DevTools (`F12`), go to Application → Cookies in Chrome or Storage → Cookies in Firefox, and pick `https://adventofcode.com`.
