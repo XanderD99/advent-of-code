@@ -231,10 +231,16 @@ func draw(order []int, span, head int, dying map[int]bool) {
 		default:
 			b.WriteString("\033[38;5;244m")
 		}
+		// two columns per cell, since a terminal cell is about twice as tall as it is wide
+		pad := ' '
+		if r == horizontal || r == topLeft || r == bottomLeft {
+			pad = glyphs[horizontal]
+		}
 		if g, ok := glyphs[r]; ok {
 			r = g
 		}
 		b.WriteRune(r)
+		b.WriteRune(pad)
 		b.WriteString("\033[0m")
 		if i%w == w-1 {
 			b.WriteString("\033[K\n")
