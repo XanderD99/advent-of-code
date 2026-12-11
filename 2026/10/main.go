@@ -121,46 +121,29 @@ func solve() any {
 			}
 		}
 
-		print("robots: %d", len(robots))
 		var sum int
 		for i := range robots {
 			robot, shelter := robots[i], shelters[i]
 
-			q := queue[int]{}
-			p := make(map[int]struct {
-				parent int
-				m      move
-			})
-			seen := make(map[int]bool)
-			q.enq(robot)
+			q, p, seen := []int{robot}, make(map[int]int), make(map[int]bool)
 		procedure:
-			for q.len() > 0 {
-				at := q.deq()
-				// print("at: %s (%d,%d)", string(labyrinth[at]), at%w, at/w)
-				if at == shelter {
+			for len(q) > 0 {
+				switch at := q[0]; at {
+				case shelter:
 					break procedure
-				}
-
-				for _, m := range movesAt(at) {
-					if next := doMove(m, at); !seen[next] {
-						seen[next] = true
-						p[next] = struct {
-							parent int
-							m      move
-						}{parent: at, m: m}
-						q.enq(next)
+				default:
+					q = q[1:]
+					for _, m := range movesAt(at) {
+						if next := doMove(m, at); !seen[next] {
+							seen[next], p[next], q = true, at, append(q, next)
+						}
 					}
 				}
 			}
 
-			// reverse follow the p map until we find robot
-			at := shelter
-			var str string
-			for at != robot {
-				at, str = p[at].parent, p[at].m.String()+str
+			for at := shelter; at != robot; {
+				at, sum = p[at], sum+1
 			}
-
-			sum = sum + len(str)
 		}
 
 		product = product * sum

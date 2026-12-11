@@ -257,6 +257,7 @@ func draw(order []int, span, head int, dying map[int]bool) {
 func fill() {
 	filled := make([]int, len(stack))
 	for i := 0; i < w*h; {
+		// x, y := i%w, i/w
 		if stack[i] == damage {
 			if tiles := validTilesAt(i); len(tiles) == 1 {
 				stack[i], filled[i] = tiles[0], 1
