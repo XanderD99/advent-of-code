@@ -40,8 +40,55 @@ func atoi(s string) int {
 	return n
 }
 
-func run(program string, acc int) int {
-	for line := range strings.Lines(program) {
+func solve() any {
+	acc := atoi(year)
+
+	if *p2 {
+		lines := strings.Split(input, "\n")
+		cond := func(f []string, a int) bool {
+			if len(f) != 9 {
+				return true
+			}
+			y := atoi(f[8])
+			switch f[7] {
+			case "<":
+				return a < y
+			case ">":
+				return a > y
+			}
+			return false
+		}
+
+		undo := func(f []string, v int) int {
+			if f[2] == "acc" {
+				return v - atoi(f[4])
+			}
+			return atoi(f[2]) - v
+		}
+
+		// we work backwards form the operations until we reach the start again
+		// THIS SHOULD SOLVE IT BUT AGAIN THE DAMN INPUT IS TO BIG
+		cur := map[int]bool{2026: true}
+		for i := len(lines) - 1; i >= 0; i-- {
+			f := strings.Fields(lines[i])
+
+			next := map[int]bool{}
+			for v := range cur {
+				if !cond(f, v) { // skipped: acc unchanged
+					next[v] = true
+				}
+				if p := undo(f, v); cond(f, p) { // ran: invert the op
+					next[p] = true
+				}
+			}
+
+			cur = next
+		}
+
+		return len(cur)
+	}
+
+	for line := range strings.Lines(input) {
 		f := strings.Fields(line)
 		if len(f) == 0 {
 			continue
@@ -62,12 +109,6 @@ func run(program string, acc int) int {
 		}
 	}
 	return acc
-}
-
-func solve() any {
-	start := atoi(flag.Arg(0))
-
-	return run(input, start)
 }
 
 func main() {
